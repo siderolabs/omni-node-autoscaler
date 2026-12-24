@@ -27,8 +27,9 @@ on the loopback address (`127.0.0.1:8086`), so the API is not reachable from the
 - A node group is a worker machine set with the `Auto` machine allocation type.
 - An instance is a machine request of that machine set, a node has the provider ID `omni://<machine-request-id>`.
 - The scale decisions are written to the `MachineSetScaleRequest` resource of the machine set: the target machine
-  count, and the machine requests the cluster autoscaler picked for removal. Omni validates the request against the
-  machine set bounds and provisions or deprovisions the machines through the infra provider of the machine class.
+  count, and the machine requests the cluster autoscaler picked for removal.
+  Omni validates the request against the machine set bounds and provisions or deprovisions the machines through
+  the infra provider of the machine class.
 
 ## Access to Omni
 
@@ -56,8 +57,9 @@ The container talks to the regular Omni API with a cluster service account:
 
 ## Development
 
-The module depends on the unreleased Omni client, so `go.mod` replaces it with a fork for now. Drop the replace once
-the client is released. To update the fork to the latest commit of the branch:
+The module depends on the unreleased Omni client, so `go.mod` replaces it with a fork for now.
+Drop the replace once the client is released.
+To update the fork to the latest commit of the branch:
 
 ```shell
 go mod edit -replace github.com/siderolabs/omni/client=github.com/Unix4ever/omni/client@support-autoscaling

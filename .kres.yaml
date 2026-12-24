@@ -1,0 +1,23 @@
+---
+kind: golang.Build
+name: omni-node-autoscaler
+spec:
+  outputs:
+    linux-amd64:
+      GOOS: linux
+      GOARCH: amd64
+    linux-arm64:
+      GOOS: linux
+      GOARCH: arm64
+---
+# the omni-node-autoscaler container runs next to the cluster autoscaler which Omni deploys to the clusters
+kind: common.Image
+name: image-omni-node-autoscaler
+spec:
+  extraEnvironment:
+    PLATFORM: linux/amd64,linux/arm64
+---
+kind: service.CodeCov
+spec:
+  # the end-to-end behavior is tested by the Omni integration tests
+  enabled: false
